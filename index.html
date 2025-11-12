@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <title>حاسبة زكاة الذهب</title>
+    <style>
+        body {
+            background: linear-gradient(45deg, #d4af37, #b8860b);
+            color: black;
+            font-family: Arial, sans-serif;
+            font-size: 1em; /* حجم الخط العام */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        #app {
+            background-color: #fff8dccc;
+            padding: 18px 25px;
+            border-radius: 13px;
+            box-shadow: 0 0 10px #b8860b88;
+            max-width: 390px;
+            width: 100%;
+        }
+        label, select, input {
+            font-size: 0.95em; /* أصغر للكتابة */
+            margin-top: 8px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        input[type="number"], select {
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 17px;
+            background-color: #b8860b;
+            color: black;
+            border: none;
+            padding: 10px 18px;
+            font-size: 1em; /* زر متوسط */
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #d4af37;
+        }
+        #result {
+            margin-top: 17px;
+            white-space: pre-line;
+            font-size: 0.92em; /* النتائج بخط أصغر */
+            font-weight: bold;
+        }
+        footer {
+            margin-top: 27px;
+            font-size: 0.82em; /* تذييل بحجم صغير */
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h2 style="font-size: 1.08em;">حاسبة زكاة الذهب</h2>
+        <form id="zakatForm" onsubmit="return false;">
+            <label for="weight24">كمية الذهب عيار 24 (جرام):</label>
+            <input type="number" id="weight24" min="0" step="0.01" value="0" required />
+
+            <label for="weight21">كمية الذهب عيار 21 (جرام):</label>
+            <input type="number" id="weight21" min="0" step="0.01" value="0" required />
+
+            <label for="weight18">كمية الذهب عيار 18 (جرام):</label>
+            <input type="number" id="weight18" min="0" step="0.01" value="0" required />
+
+            <button type="button" onclick="calculateZakat()">احسب الزكاة</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <footer>تم تصميم هذا البرنامج من قبل (علي الصرايره)</footer>
+
+    <script>
+        function calculateZakat() {
+            const w24 = parseFloat(document.getElementById("weight24").value) || 0;
+            const w21 = parseFloat(document.getElementById("weight21").value) || 0;
+            const w18 = parseFloat(document.getElementById("weight18").value) || 0;
+
+            const pure24 = w24;
+            const pure21 = (w21 * 21) / 24;
+            const pure18 = (w18 * 18) / 24;
+
+            const zakat24 = pure24 >= 85 ? pure24 * 0.025 : 0;
+            const zakat21 = pure21 >= 85 ? pure21 * 0.025 : 0;
+            const zakat18 = pure18 >= 85 ? pure18 * 0.025 : 0;
+
+            const totalPure = pure24 + pure21 + pure18;
+
+            let totalZakat = 0;
+            if (totalPure >= 85) {
+                totalZakat = totalPure * 0.025;
+            }
+
+            let resultText = 
+                `وزن الذهب الخالص لكل عيار:\n` +
+                `عيار 24: ${pure24.toFixed(2)} جرام (زكاة: ${zakat24.toFixed(2)} جرام)\n` +
+                `عيار 21: ${pure21.toFixed(2)} جرام (زكاة: ${zakat21.toFixed(2)} جرام)\n` +
+                `عيار 18: ${pure18.toFixed(2)} جرام (زكاة: ${zakat18.toFixed(2)} جرام)\n\n` +
+                `مجموع الذهب الخالص: ${totalPure.toFixed(2)} جرام\n`;
+
+            if (totalPure < 85) {
+                resultText += "لا تجب الزكاة لأن مجموع الذهب الخالص أقل من النصاب (85 جرام).";
+            } else {
+                resultText += `الزكاة الواجبة على المجموع 2.5% = ${totalZakat.toFixed(2)} جرام\n\n` +
+                              `مجموع الزكاة هو بالغرام من عيار 24، ويتم ضربه بسعر الذهب المحلي في وقت استحقاق الزكاة لتقدير القيمة النقدية.`;
+            }
+
+            document.getElementById("result").textContent = resultText;
+        }
+    </script>
+</body>
+</html>
