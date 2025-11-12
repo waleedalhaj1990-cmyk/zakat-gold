@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8" />
     <title>حاسبة زكاة الذهب</title>
-    <!-- إعداد صورة المعاينة للرابط كما طلبت -->
     <meta property="og:image" content="https://waleedalhaj1990-cmyk.github.io/zakat-gold/zakat.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -27,17 +26,17 @@
             padding: 18px 25px;
             border-radius: 13px;
             box-shadow: 0 0 10px #b8860b88;
-            max-width: 390px;
+            max-width: 400px;
             width: 100%;
         }
-        label, select, input {
+        label, input {
             font-size: 0.95em;
             margin-top: 8px;
             display: block;
             width: 100%;
             text-align: center;
         }
-        input[type="number"], select {
+        input[type="number"] {
             padding: 6px;
             border-radius: 6px;
             border: 1px solid #ccc;
@@ -73,7 +72,7 @@
 </head>
 <body>
     <div id="app">
-        <h2 style="font-size: 1.08em;">حاسبة زكاة الذهب</h2>
+        <h2>حاسبة زكاة الذهب</h2>
         <form id="zakatForm" onsubmit="return false;">
             <label for="weight24">كمية الذهب عيار 24 (جرام):</label>
             <input type="number" id="weight24" min="0" step="0.01" required />
@@ -83,6 +82,9 @@
 
             <label for="weight18">كمية الذهب عيار 18 (جرام):</label>
             <input type="number" id="weight18" min="0" step="0.01" required />
+
+            <label for="goldPrice">سعر جرام الذهب عيار 24 اليوم (دينار):</label>
+            <input type="number" id="goldPrice" min="0" step="0.01" required />
 
             <button type="button" onclick="calculateZakat()">احسب الزكاة</button>
             <button type="button" onclick="clearFields()">مسح الخانات</button>
@@ -96,6 +98,7 @@
             const w24 = parseFloat(document.getElementById("weight24").value) || 0;
             const w21 = parseFloat(document.getElementById("weight21").value) || 0;
             const w18 = parseFloat(document.getElementById("weight18").value) || 0;
+            const goldPrice = parseFloat(document.getElementById("goldPrice").value) || 0;
 
             const pure24 = w24;
             const pure21 = (w21 * 21) / 24;
@@ -107,9 +110,10 @@
 
             const totalPure = pure24 + pure21 + pure18;
 
-            let totalZakat = 0;
+            let totalZakat = 0, zakatValue = 0;
             if (totalPure >= 85) {
                 totalZakat = totalPure * 0.025;
+                zakatValue = totalZakat * goldPrice;
             }
 
             let resultText = 
@@ -122,8 +126,8 @@
             if (totalPure < 85) {
                 resultText += "لا تجب الزكاة لأن مجموع الذهب الخالص أقل من النصاب (85 جرام).";
             } else {
-                resultText += `الزكاة الواجبة على المجموع 2.5% = ${totalZakat.toFixed(2)} جرام\n\n` +
-                              `مجموع الزكاة هو بالغرام من عيار 24، ويتم ضربه بسعر الذهب المحلي في وقت استحقاق الزكاة لتقدير القيمة النقدية.`;
+                resultText += `الزكاة الواجبة على المجموع 2.5% = ${totalZakat.toFixed(2)} جرام\n` +
+                              `القيمة التقريبية للزكاة: ${zakatValue.toFixed(2)} دينار حسب سعر الذهب الحالي.`;
             }
 
             document.getElementById("result").textContent = resultText;
@@ -133,6 +137,7 @@
             document.getElementById("weight24").value = '';
             document.getElementById("weight21").value = '';
             document.getElementById("weight18").value = '';
+            document.getElementById("goldPrice").value = '';
             document.getElementById("result").textContent = '';
         }
     </script>
